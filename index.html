@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота з рядками</title>
+</head>
+<body>
+    <h1>Практична робота з рядками</h1>
+
+    <!-- Задача 1 -->
+    <h2>Задача 1</h2>
+    <button onclick="task1()">Перетворити першу букву на заголовну</button>
+    <p id="task1-result"></p>
+
+    <!-- Задача 2 -->
+    <h2>Задача 2</h2>
+    <button onclick="task2()">Перевірка на спам</button>
+    <p id="task2-result"></p>
+
+    <!-- Задача 3 -->
+    <h2>Задача 3</h2>
+    <button onclick="task3()">Знайти всі входження підрядка</button>
+    <p id="task3-result"></p>
+
+    <script>
+        // Задача 1
+        function capitalizeFirstLetter(str) {
+            if (!str) return "";
+            return str[0].toUpperCase() + str.slice(1);
+        }
+
+        function task1() {
+            let input = prompt("Введіть рядок:");
+            let result = capitalizeFirstLetter(input);
+            document.getElementById("task1-result").textContent = result || "Рядок порожній";
+        }
+
+        // Задача 2
+        function isSpam(str) {
+            if (!str) return false;
+            let lower = str.toLowerCase();
+            return lower.includes("безкоштовно") && lower.includes("гарантія");
+        }
+
+        function task2() {
+            let input = prompt("Введіть рядок (безкоштовно гарантія) для перевірки на спам:");
+            let result = isSpam(input);
+            document.getElementById("task2-result").textContent = result ? "Містить спам" : "Спаму немає";
+        }
+
+        // Задача 3
+        function findAllOccurrences(text, substring) {
+            if (!substring) return "Помилка: підрядок порожній";
+            let positions = [];
+            let pos = text.indexOf(substring);
+            while (pos !== -1) {
+                positions.push(pos);
+                pos = text.indexOf(substring, pos + 1);
+            }
+            return positions.length > 0 ? positions.join(", ") : "Підрядок не знайдено";
+        }
+
+        function task3() {
+            let text = "бредуть бобри в сирі бори. бобри хоробрі, а для бобрят добрі";
+            let substring = "ри";
+            let result = findAllOccurrences(text, substring);
+            document.getElementById("task3-result").textContent = result;
+        }
+    </script>
+</body>
+</html>
+
